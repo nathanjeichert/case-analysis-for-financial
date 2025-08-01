@@ -1,0 +1,157 @@
+{
+    "questions": [
+        {
+            "id": "q_city",
+            "question": "City",
+            "description": "Provide the name of the city that the case arose in/where the injury occured and no other text. ",
+            "type": "open_ended",
+            "options": []
+        },
+        {
+            "id": "q_month_resolution",
+            "question": "Month of Resolution",
+            "description": "During which month was this case resolved? Resolved means the date on which the case settled, a verdict was entered, or the case was otherwise rendered final. ",
+            "type": "dropdown",
+            "options": [
+                "January ",
+                "February ",
+                "March",
+                "April",
+                "May",
+                "June",
+                "July",
+                "August",
+                "September",
+                "October",
+                "November",
+                "December"
+            ]
+        },
+        {
+            "id": "q_attorney_referral",
+            "question": "Attorney Referral? ",
+            "description": "Answer ",
+            "type": "boolean",
+            "options": []
+        },
+        {
+            "id": "q_case_type",
+            "question": "Type of Case",
+            "description": "Based upon the facts of the case and the activity the plaintiff was engaging in at the time of injury, assign the label that fits most closely. ",
+            "type": "dropdown",
+            "options": [
+                "Cyclist vs. Car",
+                "Slip-and-fall",
+                "Car/Motorcycle Accident",
+                "Products Liability",
+                "Civil Rights",
+                "Pedestrian",
+                "Cyclist vs. Cyclist",
+                "Cyclist: Dangerous Condition",
+                "Other"
+            ]
+        },
+        {
+            "id": "q_defendant_type",
+            "question": "Type of Defendant(s)",
+            "description": "Based upon the capacity in which the defendant(s) is/are being sued, assign one of the following lables.",
+            "type": "dropdown",
+            "options": [
+                "Corporation",
+                "Public Entity",
+                "Private Individual",
+                "Corporation and Public Entity ",
+                "Corporation and Private Individual",
+                "Public Entity and Private Individual",
+                "Multiple Private Individuals",
+                "Multiple Corporations",
+                "Public Entity, Private Individual, and Corporation"
+            ]
+        },
+        {
+            "id": "q_complaint_filed",
+            "question": "Complaint Filed?",
+            "description": "",
+            "type": "boolean",
+            "options": []
+        },
+        {
+            "id": "q_depositions_taken",
+            "question": "Depositions Taken?",
+            "description": "",
+            "type": "boolean",
+            "options": []
+        },
+        {
+            "id": "q_trial_date_assigned",
+            "question": "Trial Date Assigned?",
+            "description": "",
+            "type": "boolean",
+            "options": []
+        },
+        {
+            "id": "q_went_to_trial",
+            "question": "Went to Trial?",
+            "description": "",
+            "type": "boolean",
+            "options": []
+        },
+        {
+            "id": "q_complaint_amended",
+            "question": "Complaint Amended?",
+            "description": "",
+            "type": "dropdown",
+            "options": [
+                "No",
+                "Amended Once",
+                "Amended Twice",
+                "Amended Three or More Times",
+                "No Complaint Filed"
+            ]
+        },
+        {
+            "id": "q_state_federal_court",
+            "question": "State or Federal Court?",
+            "description": "",
+            "type": "dropdown",
+            "options": [
+                "State Court",
+                "Federal Court"
+            ]
+        },
+        {
+            "id": "q_insurer_defendant",
+            "question": "Insurer of Defendant",
+            "description": "",
+            "type": "dropdown",
+            "options": [
+                "State Farm",
+                "AAA",
+                "Progressive",
+                "AIG",
+                "Allstate",
+                "Farmers",
+                "Geico",
+                "Nationwide",
+                "MetLife",
+                "Multiple Insurers",
+                "N/A",
+                "USAA"
+            ]
+        },
+        {
+            "id": "q_defense_counsel",
+            "question": "Defense Counsel Firm/Government Office",
+            "description": "List the name of the law firm or government office (e.g. a particular City Attorney's Office) that represented the defendant. If multiple defendants, list the counsel for each, separated by commas. ",
+            "type": "open_ended",
+            "options": []
+        },
+        {
+            "id": "q_referring_attorney",
+            "question": "Name of Referring Attorney/Law Firm",
+            "description": "",
+            "type": "open_ended",
+            "options": []
+        }
+    ]
+}

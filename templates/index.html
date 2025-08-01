@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Casefile Analysis Tool</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <button class="tab-button active" onclick="openTab('home')">Home</button>
+            <button class="tab-button" onclick="openTab('analyze-full-files')">Analyze Full Files</button>
+            <button class="tab-button" onclick="openTab('search-parameters')">Modify Search Parameters</button>
+            <button class="tab-button" onclick="openTab('settings')">Settings</button>
+        </div>
+        <div class="main-content">
+            <div id="home" class="tab-content active">
+                <h2>AI Case Analysis</h2>
+                <div class="form-group">
+                    <label for="folder-picker">Select Client Folder:</label>
+                    <input type="file" id="folder-picker" webkitdirectory directory>
+                </div>
+                <div class="button-group">
+                    <button id="ingest-files" class="btn">Ingest Files (OCR/Extract Text)</button>
+                    <button id="run-analysis" class="btn">Run AI Analysis</button>
+                </div>
+                <div class="button-group">
+                    <button id="clear-cache" class="btn btn-secondary">Clear Cache & Re-extract</button>
+                    <button id="count-tokens" class="btn btn-secondary">Count Tokens</button>
+                </div>
+                <div id="progress-container" class="hidden">
+                    <h3>Progress</h3>
+                    <div id="progress-bar-container">
+                        <div id="progress-bar"></div>
+                    </div>
+                    <p id="progress-text"></p>
+                </div>
+                <div id="token-count-container" class="hidden">
+                    <h3>Token Count Results</h3>
+                    <div id="token-count-display"></div>
+                </div>
+                <div id="results-container" class="hidden">
+                    <h3>Analysis Results</h3>
+                    <div id="excel-preview"></div>
+                </div>
+            </div>
+            <div id="analyze-full-files" class="tab-content">
+                <h2>Analyze Full Files</h2>
+                <div class="form-group">
+                    <label for="folder-picker-full">Select Client Folder:</label>
+                    <input type="file" id="folder-picker-full" webkitdirectory directory>
+                </div>
+                <div class="button-group">
+                    <button id="ingest-files-full" class="btn">Ingest Files (OCR/Extract Text)</button>
+                    <button id="load-file-tree" class="btn">Load File Selection</button>
+                </div>
+                
+                <div id="file-selection-container" class="hidden">
+                    <h3>Select Files/Folders to Analyze</h3>
+                    <div id="token-counter-display">
+                        <strong>Selected Tokens: <span id="selected-token-count">0</span> / 950,000</strong>
+                        <div class="token-progress-bar">
+                            <div id="token-progress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="file-tree"></div>
+                    <div class="button-group">
+                        <button id="run-full-analysis" class="btn" disabled>Run AI Analysis</button>
+                        <button id="select-all-files" class="btn btn-secondary">Select All</button>
+                        <button id="clear-selection" class="btn btn-secondary">Clear Selection</button>
+                    </div>
+                </div>
+                
+                <div id="progress-container-full" class="hidden">
+                    <h3>Progress</h3>
+                    <div id="progress-bar-container">
+                        <div id="progress-bar-full"></div>
+                    </div>
+                    <p id="progress-text-full"></p>
+                </div>
+                
+                <div id="token-count-container-full" class="hidden">
+                    <h3>Token Count Results</h3>
+                    <div id="token-count-display-full"></div>
+                </div>
+                
+                <div id="results-container-full" class="hidden">
+                    <h3>Analysis Results</h3>
+                    <div id="excel-preview-full"></div>
+                </div>
+            </div>
+            <div id="search-parameters" class="tab-content">
+                <h2>Modify Search Parameters</h2>
+                <p>Define the questions the AI will answer. The 'Question' will be the column header in the Excel export. The optional 'Description' provides extra context to the AI.</p>
+                <div id="questions-container"></div>
+                <button id="add-question" class="btn">Add Question</button>
+                <button id="save-parameters" class="btn">Save Parameters</button>
+            </div>
+            <div id="settings" class="tab-content">
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label for="api-key">OpenAI API Key:</label>
+                    <input type="password" id="api-key">
+                </div>
+                <button id="save-api-key" class="btn">Save Key</button>
+
+                <hr>
+
+                <h3>Folder Selection</h3>
+                <p>Choose which sub-folders to include in the analysis.</p>
+                <div id="folder-selection-container"></div>
+                <div class="folder-buttons">
+                    <button id="select-all-folders" class="btn btn-secondary">Select All</button>
+                    <button id="deselect-all-folders" class="btn btn-secondary">Deselect All</button>
+                </div>
+                <button id="save-folder-config" class="btn">Save Folder Selection</button>
+
+                <hr>
+
+                <h3>Critical Documents</h3>
+                <p>Configure keywords to identify critical documents whose full text will be included in the final analysis.</p>
+                <div id="critical-docs-container"></div>
+                <button id="add-keyword" class="btn btn-secondary">Add Keyword</button>
+                <button id="save-critical-docs" class="btn">Save Critical Documents Config</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
